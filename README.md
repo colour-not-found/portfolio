@@ -30,21 +30,14 @@ A lightweight, static design portfolio showcasing web/UI design, visual identiti
 ├── css/                         # Shared design tokens (site.css) + per-page styles
 ├── js/                          # Logo, nav/contact, custom cursor, colour glow, lightbox
 ├── fonts/                       # Self-hosted Inter + subsetted logo typefaces
-├── assets/
+└── assets/
 │   ├── projects/                # Case-study thumbnails, screens & NDA graphic
 │   └── playground/              # Playground thumbnails, cover art & photo dump
-└── tools/serve.ps1              # Local static preview server (Windows PowerShell)
 ```
 
 ## Run locally
 
-Serve the repository folder over HTTP (colour extraction requires `http://` rather than `file://`):
-
-```powershell
-powershell -NoProfile -File tools\serve.ps1
-```
-
-Then open `http://localhost:5173/`. Any other static server (e.g. VS Code Live Server, `npx serve`, `python -m http.server`) works too.
+Serve the repository folder over HTTP (colour extraction requires `http://` rather than `file://`) using any static server — for example VS Code **Live Server**, `npx serve`, or `python -m http.server`.
 
 ## Deployment
 
