@@ -181,26 +181,28 @@
   height: auto;
 }
 
-/* ---- Video link cards (e.g. YouTube Shorts triptych) ------------------- */
+/* ---- Video link cards (e.g. YouTube Shorts triptych, real dimensions) - */
 .project__videos {
-  display: grid;
-  grid-template-columns: 1fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-5);
+  align-items: flex-start;
 }
 .video-card {
   position: relative;
   display: block;
-  aspect-ratio: 4 / 5;
+  width: fit-content;
+  max-width: 100%;
   overflow: hidden;
   border-radius: var(--radius-card);
   background: #f3f4f6;
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
 }
 .video-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--dur-slow) var(--ease-out);
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
 }
 .video-card__label {
   position: absolute;
@@ -220,19 +222,10 @@
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
   transition: background var(--dur-fast), color var(--dur-fast);
 }
-.video-card:hover img,
-.video-card:focus-visible img {
-  transform: scale(1.04);
-}
 .video-card:hover .video-card__label,
 .video-card:focus-visible .video-card__label {
   background: var(--color-ink);
   color: var(--color-paper);
-}
-@media (min-width: 700px) {
-  .project__videos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 /* ---- Bottom next-project bar ------------------------------------------- */
