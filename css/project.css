@@ -355,10 +355,43 @@
   color: var(--color-ink);
 }
 
-/* Survey bars */
-.cs-bars {
+/* Survey split layout: mobile 1 col, tablet 2 col bars, desktop info left + 1 col bars right */
+.cs-survey-layout {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.cs-survey-info {
   display: grid;
   gap: var(--space-3);
+  align-content: start;
+}
+
+.cs-bars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 580px) and (max-width: 899px) {
+  .cs-bars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .cs-survey-layout {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+  .cs-survey-info {
+    grid-column: 1 / span 3;
+  }
+  .cs-survey-layout .cs-bars {
+    grid-column: 4 / span 3;
+    grid-template-columns: 1fr;
+  }
 }
 
 .cs-bar {
@@ -451,6 +484,19 @@
   line-height: 1.5;
 }
 
+.cs-compare__src {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: var(--text-meta);
+  color: var(--color-ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cs-compare__src:hover {
+  color: var(--color-ink);
+}
+
 @media (min-width: 820px) {
   .cs-compare__cols {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -505,20 +551,43 @@
   color: var(--color-ink-muted);
 }
 
-/* Design System Tokens Showcase */
+/* Design System: palette + typography */
+.cs-ds-split {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .cs-ds-split {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    align-items: start;
+  }
+  .cs-ds-palette { grid-column: 1 / span 3; display: grid; gap: var(--space-3); }
+  .cs-ds-type { grid-column: 4 / span 3; display: grid; gap: var(--space-3); }
+}
+
+.cs-ds-label {
+  font-size: var(--text-meta);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
 .cs-swatches {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: var(--space-3);
 }
 
 .cs-swatch {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
 
 .cs-swatch__chip {
-  height: 76px;
+  height: 72px;
   border-radius: var(--radius-card);
   border: 1px solid var(--color-ink-faint);
 }
@@ -528,9 +597,98 @@
   font-weight: var(--weight-semibold);
 }
 
-.cs-swatch__hex {
+.cs-swatch__role {
   font-size: var(--text-meta);
   color: var(--color-ink-muted);
+  line-height: 1.35;
+}
+
+.cs-type-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.cs-type-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-ink-faint);
+  display: grid;
+  gap: 6px;
+}
+
+.cs-type-sample {
+  font-size: clamp(22px, 2.8vw, 28px);
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+
+.cs-type-sample--display {
+  font-family: "Encode Sans Condensed", var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.cs-type-sample--body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: var(--weight-regular);
+  line-height: 1.5;
+}
+
+.cs-type-meta {
+  font-size: 13px;
+  color: var(--color-ink-muted);
+  line-height: 1.45;
+}
+
+/* Closing Summary & Next Steps */
+.cs-summary-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 820px) {
+  .cs-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+}
+
+.cs-summary-col {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.cs-summary-col h3 {
+  font-size: 18px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+.cs-bullets {
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.cs-bullets li {
+  padding-left: var(--space-4);
+  position: relative;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+
+.cs-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
 }
 
 .cs-figure {
