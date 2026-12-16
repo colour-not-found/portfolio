@@ -274,3 +274,271 @@
     gap: var(--space-7);
   }
 }
+
+/* ---- Structured Case Study Modules (data, comparison, tokens, flow) ---- */
+.cs-section {
+  margin-top: var(--space-8);
+  padding-top: var(--space-7);
+  border-top: 1px solid var(--color-ink-faint);
+  display: grid;
+  gap: var(--space-5);
+}
+
+.cs-head {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 64ch;
+}
+
+.cs-kicker {
+  font-size: var(--text-meta);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.cs-heading {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: var(--weight-black);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+}
+
+.cs-lead {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+}
+
+.cs-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+
+.cs-metric {
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-ink-faint);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cs-metric__val {
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: var(--weight-black);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.cs-metric__desc {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.cs-metric__src {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-size: var(--text-meta);
+  color: var(--color-ink-muted);
+}
+
+.cs-metric__src a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cs-metric__src a:hover {
+  color: var(--color-ink);
+}
+
+/* Survey bars */
+.cs-bars {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.cs-bar {
+  display: grid;
+  gap: 6px;
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-ink-faint);
+}
+
+.cs-bar__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: 15px;
+}
+
+.cs-bar__top strong {
+  font-weight: var(--weight-semibold);
+}
+
+.cs-bar__val {
+  font-weight: var(--weight-black);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cs-bar__track {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: rgb(0 0 0 / 0.08);
+  overflow: hidden;
+}
+
+.cs-bar__fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+}
+
+.cs-bar__sub {
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+
+.cs-note {
+  font-size: 13px;
+  color: var(--color-ink-muted);
+  max-width: 72ch;
+}
+
+/* Comparison rows (VPC vs Persona vs Survey) */
+.cs-compare {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.cs-compare__row {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-ink-faint);
+}
+
+.cs-compare__axis {
+  font-size: var(--text-meta);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.cs-compare__cols {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.cs-compare__cell strong {
+  display: block;
+  font-size: var(--text-meta);
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink-muted);
+  margin-bottom: 4px;
+}
+
+.cs-compare__cell p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (min-width: 820px) {
+  .cs-compare__cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.cs-callout {
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: rgb(0 0 0 / 0.035);
+  border: 1px solid var(--color-ink-faint);
+  display: grid;
+  gap: var(--space-2);
+  max-width: 72ch;
+}
+
+.cs-callout strong {
+  font-size: 16px;
+  font-weight: var(--weight-semibold);
+}
+
+/* Process / Architecture Grid */
+.cs-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.cs-step {
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-ink-faint);
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.cs-step__num {
+  font-size: var(--text-meta);
+  font-weight: var(--weight-black);
+  color: var(--color-ink-muted);
+}
+
+.cs-step h3 {
+  font-size: 16px;
+  font-weight: var(--weight-semibold);
+}
+
+.cs-step p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+/* Design System Tokens Showcase */
+.cs-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-4);
+}
+
+.cs-swatch {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.cs-swatch__chip {
+  height: 76px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-ink-faint);
+}
+
+.cs-swatch__name {
+  font-size: 14px;
+  font-weight: var(--weight-semibold);
+}
+
+.cs-swatch__hex {
+  font-size: var(--text-meta);
+  color: var(--color-ink-muted);
+}
+
+.cs-figure {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.cs-figure figcaption {
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
