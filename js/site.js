@@ -518,22 +518,137 @@
   }
 })();
 
-/* 0.2s solid white right-to-left wipe when entering & leaving pages */
+/* First-scroll reveal: slide-in from bottom (+20px -> 0) & fade (0% -> 100%) in 0.5s */
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
+
+  var SELECTOR = [
+    ".works__list > li",
+    ".playground__list > li",
+    ".photos__grid > li",
+    ".about__intro",
+    ".cv__title",
+    ".cv__item",
+    ".skills",
+    ".project__body",
+    ".cs-section",
+    ".project__gallery > li",
+    ".project__videos > li",
+    ".project__nav",
+    ".site-footer"
+  ].join(", ");
+
+  var nodes = Array.from(document.querySelectorAll(SELECTOR));
+  if (!nodes.length) return;
+
+  var vh = window.innerHeight || document.documentElement.clientHeight;
+  var pending = [];
+
+  nodes.forEach(function (el) {
+    var rect = el.getBoundingClientRect();
+    if (rect.top < vh) return; // already visible in or above initial viewport
+    el.dataset.reveal = "hidden";
+    pending.push(el);
+  });
+
+  if (!pending.length) return;
+
+  function revealEl(el) {
+    if (el.dataset.reveal !== "hidden") return;
+    observer.unobserve(el);
+    el.dataset.reveal = "visible";
+    setTimeout(function () {
+      if (el.dataset.reveal === "visible") delete el.dataset.reveal;
+    }, 540);
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting || entry.boundingClientRect.top < (window.innerHeight || vh)) {
+        revealEl(entry.target);
+      }
+    });
+  }, {
+    rootMargin: "0px 0px -24px 0px",
+    threshold: 0.01
+  });
+
+  // Observe after the 0.3s page-enter zoom settles so 0.88x scale doesn't pre-trigger offscreen sections
+  setTimeout(function () {
+    pending.forEach(function (el) {
+      if (el.dataset.reveal === "hidden") observer.observe(el);
+    });
+  }, 340);
+
+  // Also check on immediate/fast scroll so early or large scrollbar drags never skip sections
+  var scrollTick = false;
+  function checkPending() {
+    scrollTick = false;
+    var limit = (window.innerHeight || document.documentElement.clientHeight) - 24;
+    pending = pending.filter(function (el) {
+      if (el.dataset.reveal !== "hidden") return false;
+      if (el.getBoundingClientRect().top < limit) {
+        revealEl(el);
+        return false;
+      }
+      return true;
+    });
+    if (!pending.length) window.removeEventListener("scroll", onScroll);
+  }
+  function onScroll() {
+    if (!scrollTick) {
+      scrollTick = true;
+      requestAnimationFrame(checkPending);
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+})();
+
+/* 0.3s white overlay opacity fade + 12% zoom on page load & close */
 (function () {
   "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (reduceMotion.matches) return;
 
+  var page = document.querySelector(".page");
   var wipe = document.createElement("div");
   wipe.className = "page-wipe";
   wipe.setAttribute("aria-hidden", "true");
   document.body.appendChild(wipe);
 
+  var leaving = false;
+  var enterTimer = 0;
+
+  function setViewportOrigin() {
+    if (!page) return;
+    page.style.transformOrigin =
+      "50% " + Math.round(window.scrollY + window.innerHeight * 0.5) + "px";
+  }
+
+  function clearPageZoom() {
+    if (!page || leaving) return;
+    delete page.dataset.zoom;
+    page.style.transformOrigin = "";
+  }
+
   function reveal() {
+    if (page) {
+      setViewportOrigin();
+      page.dataset.zoom = "enter-from";
+    }
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
+        if (leaving) return;
         wipe.dataset.state = "idle";
+        if (page) {
+          page.dataset.zoom = "enter-to";
+          clearTimeout(enterTimer);
+          enterTimer = setTimeout(clearPageZoom, 340);
+        }
       });
     });
   }
@@ -541,10 +656,17 @@
   reveal();
 
   window.addEventListener("pageshow", function (e) {
-    if (e.persisted) wipe.dataset.state = "idle";
+    if (!e.persisted) return;
+    leaving = false;
+    clearTimeout(enterTimer);
+    if (page) {
+      setViewportOrigin();
+      page.dataset.zoom = "enter-to";
+      enterTimer = setTimeout(clearPageZoom, 340);
+    }
+    wipe.dataset.state = "idle";
   });
 
-  var leaving = false;
   document.addEventListener("click", function (e) {
     if (leaving || e.defaultPrevented) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -565,12 +687,17 @@
 
     e.preventDefault();
     leaving = true;
-    wipe.dataset.state = "prepare";
-    void wipe.offsetWidth;
+    clearTimeout(enterTimer);
+    if (page) {
+      setViewportOrigin();
+      page.dataset.zoom = "leave-from";
+      void page.offsetWidth;
+      page.dataset.zoom = "leave";
+    }
     wipe.dataset.state = "leave";
     setTimeout(function () {
       window.location.href = dest.href;
-    }, 200);
+    }, 300);
   });
 })();
 
