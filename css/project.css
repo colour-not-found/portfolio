@@ -636,8 +636,8 @@
 }
 
 .cs-type-sample--display {
-  font-family: "Encode Sans Condensed", var(--font-sans);
-  font-weight: 700;
+  font-family: "Questrial", var(--font-sans);
+  font-weight: 400;
   letter-spacing: -0.01em;
 }
 
