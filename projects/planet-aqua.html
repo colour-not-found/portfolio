@@ -6,6 +6,7 @@
   <title>PLANET AQUA — colour_not_found</title>
   <meta name="description" content="PLANET AQUA — responsywny landing page poświęcony ochronie oceanów, zaprojektowany i zakodowany w HTML i CSS z naciskiem na dostępność.">
   <meta name="theme-color" content="#ffffff">
+  <script>try{var t=localStorage.getItem('cf-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="PLANET AQUA — colour_not_found">
   <meta property="og:description" content="PLANET AQUA — responsywny landing page poświęcony ochronie oceanów, zaprojektowany i zakodowany w HTML i CSS z naciskiem na dostępność.">
@@ -45,10 +46,6 @@
                 <div class="contact-pop__row">
                   <a href="mailto:colournotfound@proton.me" data-contact-email>colournotfound@proton.me</a>
                   <button class="chip" type="button" data-copy="colournotfound@proton.me" data-label-copied="Skopiowano">Kopiuj</button>
-                </div>
-                <div class="contact-pop__row">
-                  <a href="#">Behance</a>
-                  <span aria-hidden="true">↗</span>
                 </div>
               </div>
             </li>
@@ -101,11 +98,20 @@
       <ul class="project__gallery">
         <li>
           <a class="photo project__shot project__shot--full" href="../assets/projects/planet-aqua/full-page.webp">
-            <img src="../assets/projects/planet-aqua/full-page.webp" alt="PLANET AQUA — pełny widok landing page’a" loading="lazy" decoding="async">
+            <img src="../assets/projects/planet-aqua/full-page.webp" alt="PLANET AQUA — pełny widok landing page’a" loading="lazy" decoding="async" width="1920" height="4554">
           </a>
         </li>
       </ul>
-
+      <aside class="project__cta" aria-label="Kontakt">
+        <div class="project__cta-text">
+          <strong>Podoba Ci się ten projekt?</strong>
+          <span>Szukasz projektanta do strony, produktu albo identyfikacji? Porozmawiajmy.</span>
+        </div>
+        <div class="project__cta-actions">
+          <button class="card-cta" type="button" data-copy="colournotfound@proton.me" data-label-copied="Skopiowano email">colournotfound@proton.me</button>
+          <button class="card-cta" type="button" data-contact-open>Kontakt <span class="card-cta__arrow" aria-hidden="true">→</span></button>
+        </div>
+      </aside>
       <nav class="project__nav" aria-label="Nawigacja po projektach">
         <a href="../index.html"><span aria-hidden="true">←</span> Wszystkie prace</a>
         <a class="project__next" href="ftbl-zone.html">Następny: FTBL ZONE <span aria-hidden="true">→</span></a>
@@ -123,8 +129,7 @@
     <footer class="site-footer">
       <p class="site-footer__years">2020 – obecnie</p>
       <ul class="site-footer__social" aria-label="Media społecznościowe">
-        <li><a href="#">Instagram</a></li>
-        <li><a href="#">Behance</a></li>
+        <li><a href="https://www.instagram.com/colour_not_found/" target="_blank" rel="noopener">Instagram</a></li>
       </ul>
     </footer>
   </div>

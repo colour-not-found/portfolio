@@ -63,6 +63,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
   /* ---- Colour ---------------------------------------------------------- */
   --color-ink: #000;
   --color-paper: #fff;
@@ -70,6 +71,11 @@
   --color-ink-faint: rgb(0 0 0 / 0.12);
   --color-placeholder: #b44747;           /* the red box */
   --color-focus: #1a5cff;
+  --color-surface-subtle: rgb(0 0 0 / 0.04);
+  --color-surface-hover: rgb(0 0 0 / 0.06);
+  --color-surface-elevated: #f3f4f6;
+  --color-glass: rgb(255 255 255 / 0.88);
+  --color-shadow: rgb(0 0 0 / 0.35);
 
   /* Fallback glow (overwritten per project from the thumbnail's dominant colour) */
   --glow-fallback: var(--color-placeholder);
@@ -142,6 +148,20 @@
     --header-h: 72px;
     --gutter: var(--space-4);
   }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #333333;
+  --color-ink: #f2f2f2;
+  --color-ink-muted: rgb(242 242 242 / 0.72);
+  --color-ink-faint: rgb(255 255 255 / 0.16);
+  --color-focus: #7fb0ff;
+  --color-surface-subtle: rgb(255 255 255 / 0.06);
+  --color-surface-hover: rgb(255 255 255 / 0.1);
+  --color-surface-elevated: #3e3e3e;
+  --color-glass: rgb(51 51 51 / 0.88);
+  --color-shadow: rgb(0 0 0 / 0.55);
 }
 
 /* ---- base.css ---- */
@@ -312,7 +332,7 @@ html.has-menu-open {
   border-radius: var(--radius-pill);
   transition: background var(--dur-fast);
 }
-.menu-toggle:hover { background: rgb(0 0 0 / 0.05); }
+.menu-toggle:hover { background: var(--color-surface-hover); }
 
 .menu-toggle__bars {
   position: relative;
@@ -420,7 +440,7 @@ html.has-menu-open {
     width: 100%;
     margin: 0 0 var(--space-4);
     padding: var(--space-3) var(--space-4);
-    background: rgb(0 0 0 / 0.04);
+    background: var(--color-surface-subtle);
     border-radius: var(--radius-pop);
   }
   .contact-pop[data-open="true"] {
@@ -514,7 +534,7 @@ html.has-menu-open {
     background: var(--color-paper);
     color: var(--color-ink);
     border-radius: var(--radius-pop);
-    box-shadow: 0 0 0 1px var(--color-ink-faint), 0 24px 60px -12px rgb(0 0 0 / 0.35);
+    box-shadow: 0 0 0 1px var(--color-ink-faint), 0 24px 60px -12px var(--color-shadow);
     transform-origin: top right;
     opacity: 0;
     transform: translateY(-6px) scale(0.96);
@@ -658,6 +678,36 @@ html.has-menu-open {
     transform 500ms var(--ease-out);
   will-change: opacity, transform;
 }
+
+/* ---- Header utility group (theme toggle + language switch) ------------- */
+.header-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink-faint);
+  transition: background var(--dur-fast), color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.theme-toggle:hover {
+  background: var(--color-surface-hover);
+}
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
 /* ---- Tag list (Branding • UI/UX • Commercial) -------------------------- */
 .tags {
@@ -806,7 +856,7 @@ html.has-menu-open {
     border-radius: 50%;
     border: 1.5px solid var(--color-ink);
     background: transparent;
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.72);
+    box-shadow: 0 0 0 1px var(--color-glass);
     transition:
       background 200ms var(--ease-out),
       transform 220ms var(--ease-out);

@@ -173,20 +173,53 @@
   max-width: 54ch;
 }
 
+/* ---- Lightweight category filters on Home ------------------------------ */
+.works__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  color: var(--color-ink-muted);
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--color-ink-faint);
+  transition: background var(--dur-fast), color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.filter-pill:hover {
+  color: var(--color-ink);
+  background: var(--color-surface-hover);
+}
+.filter-pill[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-weight: var(--weight-semibold);
+  box-shadow: none;
+}
+.works__list > li[hidden] {
+  display: none;
+}
+
 /* ---- Grayed NDA card variant (.work--nda) ------------------------------ */
 .work--nda .work__glow {
   display: none;
 }
 .work--nda .work__media {
-  background: #e5e7eb;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  background: var(--color-surface-elevated);
+  box-shadow: inset 0 0 0 1px var(--color-ink-faint);
 }
 .work--nda .work__thumb {
   filter: grayscale(1);
   opacity: 0.92;
 }
 .work--nda .work__title {
-  color: rgb(0 0 0 / 0.68);
+  color: var(--color-ink-muted);
 }
 
 .work__badge {
@@ -201,12 +234,12 @@
   font-weight: var(--weight-semibold);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #374151;
-  background: rgb(255 255 255 / 0.88);
+  color: var(--color-ink);
+  background: var(--color-glass);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border-radius: var(--radius-pill);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+  box-shadow: 0 1px 3px var(--color-shadow);
 }
 
 /* ---- Desktop: photo on the left, all text on the right ----------------- */

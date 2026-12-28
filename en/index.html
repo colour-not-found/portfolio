@@ -6,6 +6,7 @@
   <title>colour_not_found — Selected works</title>
   <meta name="description" content="Design portfolio — selected works.">
   <meta name="theme-color" content="#ffffff">
+  <script>try{var t=localStorage.getItem('cf-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="colour_not_found — Selected works">
   <meta property="og:description" content="Design portfolio — selected works.">
@@ -43,10 +44,6 @@
                   <a href="mailto:colournotfound@proton.me" data-contact-email>colournotfound@proton.me</a>
                   <button class="chip" type="button" data-copy="colournotfound@proton.me" data-label-copied="Copied">Copy</button>
                 </div>
-                <div class="contact-pop__row">
-                  <a href="#">Behance</a>
-                  <span aria-hidden="true">↗</span>
-                </div>
               </div>
             </li>
           </ul>
@@ -68,10 +65,17 @@
       <section class="works__intro" aria-label="Introduction">
         <h1 class="works__claim">I design clear web interfaces and distinctive visual identities — always centred on the people using them.</h1>
         <a class="works__more" href="about.html">More about me <span aria-hidden="true">→</span></a>
+        <div class="works__filters" role="group" aria-label="Filter projects" data-filters>
+          <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-pill" type="button" data-filter="web" aria-pressed="false">UI &amp; Web</button>
+          <button class="filter-pill" type="button" data-filter="branding" aria-pressed="false">Branding</button>
+          <button class="filter-pill" type="button" data-filter="nonprofit" aria-pressed="false">Study &amp; Volunteer</button>
+        </div>
+        <p class="visually-hidden" aria-live="polite" data-filter-status></p>
       </section>
 
       <ul class="works__list">
-        <li>
+        <li data-categories="web nonprofit">
           <article class="work work--interactive" data-work data-glow="#6B6D4B">
             <div class="work__frame">
               <div class="work__glow" aria-hidden="true"></div>
@@ -94,7 +98,7 @@
           </article>
         </li>
 
-        <li>
+        <li data-categories="web nonprofit">
           <article class="work work--interactive" data-work data-glow="#eadf1b">
             <div class="work__frame">
               <div class="work__glow" aria-hidden="true"></div>
@@ -116,7 +120,7 @@
           </article>
         </li>
 
-        <li>
+        <li data-categories="branding nonprofit">
           <article class="work work--interactive" data-work data-glow="#b58d52">
             <div class="work__frame">
               <div class="work__glow" aria-hidden="true"></div>
@@ -138,7 +142,7 @@
           </article>
         </li>
 
-        <li>
+        <li data-categories="web nonprofit">
           <article class="work work--interactive" data-work data-glow="#2ee6a6">
             <div class="work__frame">
               <div class="work__glow" aria-hidden="true"></div>
@@ -161,7 +165,7 @@
           </article>
         </li>
 
-        <li>
+        <li data-categories="branding">
           <article class="work work--interactive" data-work data-glow="#3a3b3c">
             <div class="work__frame">
               <div class="work__glow" aria-hidden="true"></div>
@@ -183,7 +187,7 @@
           </article>
         </li>
 
-        <li>
+        <li data-categories="branding nonprofit">
           <article class="work work--interactive" data-work data-glow="#00a964">
             <div class="work__frame">
               <div class="work__glow" aria-hidden="true"></div>
@@ -205,7 +209,7 @@
           </article>
         </li>
 
-        <li>
+        <li data-categories="web">
           <article class="work work--nda" data-work>
             <div class="work__frame">
               <div class="work__media">
@@ -233,8 +237,7 @@
       <p class="site-footer__years">2020 – Present</p>
       <ul class="site-footer__social" aria-label="Social media">
         <!-- TODO: replace with real profile URLs -->
-        <li><a href="#">Instagram</a></li>
-        <li><a href="#">Behance</a></li>
+        <li><a href="https://www.instagram.com/colour_not_found/" target="_blank" rel="noopener">Instagram</a></li>
       </ul>
     </footer>
   </div>

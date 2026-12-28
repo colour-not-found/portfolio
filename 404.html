@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>404 — page_not_found</title>
+  <meta name="description" content="Nie znaleziono strony — colour_not_found.">
+  <meta name="theme-color" content="#ffffff">
+  <script>try{var t=localStorage.getItem('cf-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-polish.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='16' fill='%23fff'%3Ec_%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/site.css">
+  <script defer src="js/site.js"></script>
+  <style>
+    .nf {
+      max-width: var(--content-max);
+      width: 100%;
+      margin-inline: auto;
+      padding: clamp(56px, 14vh, 140px) var(--gutter) var(--space-9);
+      display: grid;
+      gap: var(--space-5);
+      align-content: center;
+      justify-items: start;
+      min-height: 60svh;
+    }
+    .nf__code {
+      font-size: clamp(64px, 16vw, 152px);
+      font-weight: var(--weight-black);
+      line-height: 0.92;
+      letter-spacing: -0.05em;
+    }
+    .nf__title {
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: var(--weight-semibold);
+      letter-spacing: -0.02em;
+    }
+    .nf__desc {
+      max-width: 48ch;
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      color: var(--color-ink-muted);
+    }
+    .nf__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-2);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <div class="page">
+
+    <header class="site-header" data-header>
+      <a class="logo" href="index.html" aria-label="colour_not_found — strona główna" data-logo>colour_not_found</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Otwórz menu" data-label-open="Otwórz menu" data-label-close="Zamknij menu" data-menu-toggle>
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+      </button>
+      <div class="site-menu" id="site-menu" data-site-menu>
+        <nav class="site-nav" aria-label="Główna nawigacja">
+          <ul>
+            <li><a class="nav-link" href="index.html">Projekty</a></li>
+            <li><a class="nav-link" href="playground.html">Szuflada</a></li>
+            <li><a class="nav-link" href="about.html">O mnie</a></li>
+            <li class="contact">
+              <button class="nav-link" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="contact-pop" data-contact-toggle>Kontakt</button>
+              <div class="contact-pop" id="contact-pop" role="dialog" aria-label="Kontakt" data-open="false" data-contact-pop>
+                <p class="contact-pop__label">Napisz do mnie</p>
+                <div class="contact-pop__row">
+                  <a href="mailto:colournotfound@proton.me" data-contact-email>colournotfound@proton.me</a>
+                  <button class="chip" type="button" data-copy="colournotfound@proton.me" data-label-copied="Skopiowano">Kopiuj</button>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </nav>
+        <div class="lang" role="group" aria-label="Język">
+          <a href="index.html" lang="pl" hreflang="pl" aria-current="true">PL</a>
+          <a href="en/index.html" lang="en" hreflang="en">EN</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="nf">
+      <p class="nf__code" aria-hidden="true">404</p>
+      <h1 class="nf__title">page_not_found</h1>
+      <p class="nf__desc">Wygląda na to, że ta strona nie istnieje albo zmieniła adres. Wróć do wybranych projektów w języku polskim lub angielskim.</p>
+      <div class="nf__actions">
+        <a class="card-cta" href="index.html">Projekty (PL) <span class="card-cta__arrow" aria-hidden="true">→</span></a>
+        <a class="card-cta" href="en/index.html">Projects (EN) <span class="card-cta__arrow" aria-hidden="true">→</span></a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p class="site-footer__years">2020 – obecnie</p>
+      <ul class="site-footer__social" aria-label="Media społecznościowe">
+        <li><a href="https://www.instagram.com/colour_not_found/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </footer>
+  </div>
+</body>
+</html>

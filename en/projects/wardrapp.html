@@ -6,6 +6,7 @@
   <title>Wardrapp — colour_not_found</title>
   <meta name="description" content="A 2023 university product strategy project revisited in 2026 — moving from AR and community assumptions to single-garment AI try-ons and a Material Design 3 prototype.">
   <meta name="theme-color" content="#ffffff">
+  <script>try{var t=localStorage.getItem('cf-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Wardrapp — colour_not_found">
   <meta property="og:description" content="A 2023 university product strategy project revisited in 2026 — moving from AR and community assumptions to single-garment AI try-ons and a Material Design 3 prototype.">
@@ -45,10 +46,6 @@
                 <div class="contact-pop__row">
                   <a href="mailto:colournotfound@proton.me" data-contact-email>colournotfound@proton.me</a>
                   <button class="chip" type="button" data-copy="colournotfound@proton.me" data-label-copied="Copied">Copy</button>
-                </div>
-                <div class="contact-pop__row">
-                  <a href="#">Behance</a>
-                  <span aria-hidden="true">↗</span>
                 </div>
               </div>
             </li>
@@ -239,10 +236,23 @@
 
         <figure class="cs-figure">
           <a class="photo project__shot" href="../../assets/projects/wardrapp/ai-tryon-sequence.jpg">
-            <img src="../../assets/projects/wardrapp/ai-tryon-sequence.jpg" alt="Single-garment AI try-on sequence on a consistent base model photo" loading="lazy" decoding="async">
+            <img src="../../assets/projects/wardrapp/ai-tryon-sequence.jpg" alt="Single-garment AI try-on sequence on a consistent base model photo" width="1600" height="900" loading="lazy" decoding="async">
           </a>
           <figcaption>One base user photo with isolated single-garment replacements: trench coat, plum blazer, charcoal trousers, and satin slip dress.</figcaption>
         </figure>
+
+        <div class="compare-block">
+          <h3 class="compare-block__title">Before &amp; After: AI Try-On</h3>
+          <div class="compare-slider compare-slider--portrait" data-compare>
+            <img class="compare-slider__img compare-slider__img--before" src="../../assets/projects/wardrapp/tryon-base.jpg" alt="Base user photo before applying the AI try-on garment" width="900" height="1200" loading="lazy" decoding="async">
+            <img class="compare-slider__img compare-slider__img--after" src="../../assets/projects/wardrapp/tryon-trench.jpg" alt="Same photo after swapping in the trench coat via AI try-on" width="900" height="1200" loading="lazy" decoding="async">
+            <span class="compare-slider__label compare-slider__label--before" aria-hidden="true">Before</span>
+            <span class="compare-slider__label compare-slider__label--after" aria-hidden="true">After</span>
+            <div class="compare-slider__handle" aria-hidden="true"><span class="compare-slider__knob">↔</span></div>
+            <input class="compare-slider__input" type="range" min="0" max="100" value="50" aria-label="Compare base photo and AI try-on result">
+          </div>
+          <p class="compare-block__caption">Drag the slider to see how the model preserves face, posture, and lighting while replacing only the outerwear.</p>
+        </div>
       </section>
 
       <!-- 5. Moodboard & Design System -->
@@ -255,7 +265,7 @@
 
         <figure class="cs-figure">
           <a class="photo project__shot" href="../../assets/projects/wardrapp/moodboard.jpg">
-            <img src="../../assets/projects/wardrapp/moodboard.jpg" alt="Wardrapp moodboard — minimalist fabrics, editorial photography, and color palette" loading="lazy" decoding="async">
+            <img src="../../assets/projects/wardrapp/moodboard.jpg" alt="Wardrapp moodboard — minimalist fabrics, editorial photography, and color palette" width="1600" height="900" loading="lazy" decoding="async">
           </a>
           <figcaption>Visual direction: neutral backdrops, natural fabrics, and restrained accent colors.</figcaption>
         </figure>
@@ -369,7 +379,16 @@
           <a class="project__live" href="https://colour-not-found.github.io/wardrapp/" target="_blank" rel="noopener">Open interactive prototype <span aria-hidden="true">↗</span></a>
         </div>
       </section>
-
+      <aside class="project__cta" aria-label="Contact">
+        <div class="project__cta-text">
+          <strong>Like what you see?</strong>
+          <span>Looking for a designer for a website, product, or identity? Let’s talk.</span>
+        </div>
+        <div class="project__cta-actions">
+          <button class="card-cta" type="button" data-copy="colournotfound@proton.me" data-label-copied="Email copied">colournotfound@proton.me</button>
+          <button class="card-cta" type="button" data-contact-open>Contact <span class="card-cta__arrow" aria-hidden="true">→</span></button>
+        </div>
+      </aside>
       <nav class="project__nav" aria-label="Project navigation">
         <a href="../index.html"><span aria-hidden="true">←</span> All works</a>
         <a class="project__next" href="wild-wheels.html">Next: WildWheels <span aria-hidden="true">→</span></a>
@@ -387,8 +406,7 @@
     <footer class="site-footer">
       <p class="site-footer__years">2020 – Present</p>
       <ul class="site-footer__social" aria-label="Social media">
-        <li><a href="#">Instagram</a></li>
-        <li><a href="#">Behance</a></li>
+        <li><a href="https://www.instagram.com/colour_not_found/" target="_blank" rel="noopener">Instagram</a></li>
       </ul>
     </footer>
   </div>
