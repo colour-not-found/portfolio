@@ -748,6 +748,20 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   display: inline-block;
   transition: transform var(--dur-base) var(--ease-out);
 }
+a.card-cta:hover,
+a.card-cta:focus-visible,
+button.card-cta:hover,
+button.card-cta:focus-visible {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+}
+a.card-cta:hover .card-cta__arrow,
+a.card-cta:focus-visible .card-cta__arrow,
+button.card-cta:hover .card-cta__arrow,
+button.card-cta:focus-visible .card-cta__arrow {
+  transform: translateX(3px);
+}
 
 .inline-link {
   font-weight: var(--weight-semibold);
