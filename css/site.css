@@ -152,15 +152,15 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --color-paper: #333333;
+  --color-paper: #222222;
   --color-ink: #eeeeee;
   --color-ink-muted: rgb(238 238 238 / 0.72);
   --color-ink-faint: rgb(238 238 238 / 0.16);
   --color-focus: #7fb0ff;
   --color-surface-subtle: rgb(255 255 255 / 0.06);
   --color-surface-hover: rgb(255 255 255 / 0.1);
-  --color-surface-elevated: #3e3e3e;
-  --color-glass: rgb(51 51 51 / 0.88);
+  --color-surface-elevated: #2e2e2e;
+  --color-glass: rgb(34 34 34 / 0.88);
   --color-shadow: rgb(0 0 0 / 0.55);
 }
 
