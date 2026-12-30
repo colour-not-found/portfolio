@@ -648,7 +648,7 @@
         : (dark ? "Switch to light mode" : "Switch to dark mode")
     );
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", dark ? "#333333" : "#ffffff");
+    if (meta) meta.setAttribute("content", dark ? "#333333" : "#eeeeee");
     if (save) {
       try { localStorage.setItem("cf-theme", dark ? "dark" : "light"); } catch (e) {}
     }

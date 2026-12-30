@@ -65,16 +65,16 @@
 :root {
   color-scheme: light;
   /* ---- Colour ---------------------------------------------------------- */
-  --color-ink: #000;
-  --color-paper: #fff;
-  --color-ink-muted: rgb(0 0 0 / 0.55);
-  --color-ink-faint: rgb(0 0 0 / 0.12);
+  --color-ink: #202020;
+  --color-paper: #eeeeee;
+  --color-ink-muted: rgb(32 32 32 / 0.62);
+  --color-ink-faint: rgb(32 32 32 / 0.14);
   --color-placeholder: #b44747;           /* the red box */
   --color-focus: #1a5cff;
-  --color-surface-subtle: rgb(0 0 0 / 0.04);
-  --color-surface-hover: rgb(0 0 0 / 0.06);
-  --color-surface-elevated: #f3f4f6;
-  --color-glass: rgb(255 255 255 / 0.88);
+  --color-surface-subtle: rgb(32 32 32 / 0.04);
+  --color-surface-hover: rgb(32 32 32 / 0.07);
+  --color-surface-elevated: #e4e4e4;
+  --color-glass: rgb(238 238 238 / 0.88);
   --color-shadow: rgb(0 0 0 / 0.35);
 
   /* Fallback glow (overwritten per project from the thumbnail's dominant colour) */
@@ -153,9 +153,9 @@
 html[data-theme="dark"] {
   color-scheme: dark;
   --color-paper: #333333;
-  --color-ink: #f2f2f2;
-  --color-ink-muted: rgb(242 242 242 / 0.72);
-  --color-ink-faint: rgb(255 255 255 / 0.16);
+  --color-ink: #eeeeee;
+  --color-ink-muted: rgb(238 238 238 / 0.72);
+  --color-ink-faint: rgb(238 238 238 / 0.16);
   --color-focus: #7fb0ff;
   --color-surface-subtle: rgb(255 255 255 / 0.06);
   --color-surface-hover: rgb(255 255 255 / 0.1);
