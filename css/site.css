@@ -896,5 +896,17 @@ button.card-cta:focus-visible .card-cta__arrow {
   html.has-cursor dialog[open] a {
     cursor: pointer !important;
   }
+  html.has-cursor dialog[open] button:disabled {
+    cursor: default !important;
+  }
+  html.has-cursor dialog[open] .lightbox__img {
+    cursor: zoom-in !important;
+  }
+  html.has-cursor dialog[open][data-zoomed="true"] .lightbox__img {
+    cursor: grab !important;
+  }
+  html.has-cursor dialog[open][data-dragging="true"] .lightbox__img {
+    cursor: grabbing !important;
+  }
 }
 
